@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Powerful and harmless is an oxymoron. Why I'd rather build capable systems with trained restraint, fail-closed checks and full legibility." />
+    <meta name="author" content="Jeremiah Walters" />
+    <meta property="og:title" content="The Warrior in the Garden" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://jtwalters25.github.io/images/covers/the-warrior-in-the-garden.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+    <title>The Warrior in the Garden | Jeremiah Walters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --accent: #5b21b6;
+        --accent-bright: #a78bfa;
+        --hero-1: #12081f;
+        --hero-2: #26113f;
+        --hero-ink: #f3eefb;
+        --hero-ink-dim: #c7b9de;
+        --sheet-bg: #ffffff;
+        --sheet-ink: #1f1433;
+        --sheet-ink-soft: #5c4d72;
+        --sheet-line: #e4dcef;
+        --chip-bg: #f2ecfc;
+        --page-bg: #f1edf7;
+        --fig-acc: #7c3aed;
+        --fig-acc-soft: #ddd0fb;
+        --fig-coin: #f2b705;
+        --fig-body: #8b5cf6;
+        --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --sans: "Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --sheet-bg: #1b0f2e;
+          --sheet-ink: #efe9f7;
+          --sheet-ink-soft: #b5a6cc;
+          --sheet-line: #33214f;
+          --chip-bg: #2a1745;
+          --page-bg: #0c0616;
+          --fig-acc: #a78bfa;
+          --fig-acc-soft: #3d2763;
+          --fig-body: #7c3aed;
+        }
+        a { color: var(--accent-bright); }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--sans); background: var(--page-bg); color: var(--sheet-ink); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); }
+      :focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; border-radius: 2px; }
+
+      .hero { background: radial-gradient(1100px 480px at 85% -10%, rgba(139, 92, 246, 0.30), transparent 60%), linear-gradient(160deg, var(--hero-2), var(--hero-1) 55%); color: var(--hero-ink); }
+      .hero-inner { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+      .back { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--hero-ink-dim); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+      .back:hover { color: var(--hero-ink); text-decoration: underline; }
+      .kicker { margin: 1.5rem 0 0.75rem; color: var(--accent-bright); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+      h1 { margin: 0; font-weight: 300; font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.01em; }
+      .dek { margin: 1rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--hero-ink-dim); }
+      .byline { margin: 1.25rem 0 0; font-size: 0.9rem; color: var(--hero-ink-dim); }
+
+      article { max-width: 760px; margin: 0 auto; padding: 2.5rem 1rem 3rem; background: var(--sheet-bg); }
+      @media (min-width: 760px) { article { padding: 3rem 3rem 3.5rem; box-shadow: 0 0 0 1px var(--sheet-line); } }
+      article p, article li { font-family: var(--serif); font-size: 1.12rem; line-height: 1.7; }
+      article p { margin: 0 0 1.1rem; }
+      article ul { margin: 0 0 1.3rem; padding-left: 1.3rem; }
+      article li { margin-bottom: 0.35rem; }
+      article h2 { margin: 3rem 0 1.1rem; padding-top: 1.5rem; border-top: 1px solid var(--sheet-line); font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+      article h3 { margin: 2rem 0 0.8rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.02em; color: var(--sheet-ink-soft); }
+      .pull { margin: 1.5rem 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; font-style: italic; }
+      .lesson { margin: 1.75rem 0 0; padding: 1rem 1.2rem; background: var(--chip-bg); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+      .lesson p { margin: 0; font-family: var(--sans); font-size: 1rem; line-height: 1.6; }
+      .flow { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
+      .refs li { font-family: var(--sans); font-size: 0.95rem; line-height: 1.55; color: var(--sheet-ink-soft); }
+      .refs li:target { color: var(--sheet-ink); }
+      .closing { font-weight: 600; }
+      figure { margin: 2.2rem 0; }
+      figure svg { display: block; width: 100%; height: auto; }
+      figure svg text { font-family: var(--sans); }
+      figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; color: var(--sheet-ink-soft); }
+      .t-ink { fill: var(--sheet-ink); } .t-soft { fill: var(--sheet-ink-soft); } .s-ink { stroke: var(--sheet-ink); } .s-line { stroke: var(--sheet-line); }
+      .f-acc { fill: var(--fig-acc); } .f-acc-soft { fill: var(--fig-acc-soft); } .s-acc { stroke: var(--fig-acc); } .f-body { fill: var(--fig-body); }
+      .f-surface { fill: var(--sheet-bg); } .f-chip { fill: var(--chip-bg); } .f-coin { fill: var(--fig-coin); }
+      .bar:hover { opacity: 0.85; }
+      .pair { display: grid; gap: 1.25rem; }
+      @media (min-width: 600px) { .pair { grid-template-columns: 1fr 1fr; } }
+      .pair h4 { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--sheet-ink-soft); }
+      .ladder { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+      .ladder li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.2rem 0.75rem; align-items: start; padding: 0.85rem 1rem; border: 1px solid var(--sheet-line); border-radius: 10px; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+      .ladder .n { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--chip-bg); font-weight: 700; }
+      .ladder .q { color: var(--sheet-ink-soft); }
+      .status { justify-self: start; grid-column: 2; margin-top: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--sheet-line); }
+      .status.pass { background: var(--fig-acc); border-color: var(--fig-acc); color: var(--sheet-bg); }
+      footer { max-width: 760px; margin: 0 auto 3rem; padding: 1.5rem 1rem; font-size: 0.9rem; color: var(--sheet-ink-soft); }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <a class="back" href="../">&larr; Jeremiah Walters</a>
+        <p class="kicker">Field notes</p>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <a class="back" href="../">&larr; Jeremiah Walters</a>
+        <p class="kicker">Field notes</p>
+        <h1>The Warrior in the Garden</h1>
+        <p class="dek">Powerful and harmless doesn't hold up. Capable, disciplined and answerable might.</p>
+        <p class="byline">By Jeremiah Walters &middot; <time datetime="2026-12">December 2026</time></p>
+      </div>
+    </header>
+
+    <article>
+      <p>There's a saying I keep coming back to: it's better to be a warrior in a garden than a gardener in a war.</p>
+      <p>I build AI tooling for a living. I lead delivery for a team building an AI risk-analysis platform, the kind engineers use to understand systems too big for one person to hold in their head.</p>
+      <p>So I spend my days around a phrase this industry loves: powerful and safe. Helpful and harmless.</p>
+      <p>I get why we say it. I just don't buy the second word the way we use it.</p>
+
+      <h2>Powerful and Harmless Is an Oxymoron</h2>
+      <p>Anything strong enough to matter can do harm. A model that can reason can also mislead. A tool that can act on your behalf can act wrong on your behalf, at a speed and scale no human team could match.</p>
+      <p class="pull">Pretending the capability and the danger are separate things is how we end up surprised by outcomes we built ourselves.</p>
+      <p>That doesn't mean the answer is weaker tools. A gardener in a war isn't safe either. They're just unprepared.</p>
+      <figure>
+        <svg viewBox="0 0 640 410" role="img" aria-labelledby="fig1t">
+          <title id="fig1t">A two by two grid, with a flower for the gardener and a shield for the warrior. Across: capability, low to high. Up: restraint, low to high. Low capability, high restraint is the gardener in a war: harmless, and unprepared. High capability, high restraint is the warrior in the garden: capable of danger, disciplined not to be harmful. Low capability, low restraint is weak and careless. High capability, low restraint is powerful and unanswerable, where the surprises come from.</title>
+          <rect x="70" y="14" width="276" height="170" rx="12" class="f-chip s-line" stroke-width="2"/>
+          <rect x="356" y="14" width="276" height="170" rx="12" class="f-acc"/>
+          <rect x="70" y="194" width="276" height="170" rx="12" class="f-chip s-line" stroke-width="2"/>
+          <rect x="356" y="194" width="276" height="170" rx="12" class="f-surface s-acc" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <g transform="translate(188 30)">
+            <path d="M20 58 C 20 46, 19 36, 20 24" fill="none" class="s-ink" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 46 C 10 46, 4 40, 3 33 C 11 33, 18 37, 20 46 z" class="f-body"/>
+            <path d="M20 40 C 29 39, 35 33, 36 27 C 28 27, 21 32, 20 40 z" class="f-body"/>
+            <g class="f-acc-soft s-acc" stroke-width="1.5"><ellipse cx="20" cy="9" rx="4.5" ry="7"/><ellipse cx="20" cy="9" rx="4.5" ry="7" transform="rotate(72 20 16)"/><ellipse cx="20" cy="9" rx="4.5" ry="7" transform="rotate(144 20 16)"/><ellipse cx="20" cy="9" rx="4.5" ry="7" transform="rotate(216 20 16)"/><ellipse cx="20" cy="9" rx="4.5" ry="7" transform="rotate(288 20 16)"/></g>
+            <circle cx="20" cy="16" r="3.5" class="f-coin"/>
+          </g>
+          <text x="208" y="122" text-anchor="middle" font-size="19" font-weight="700" class="t-ink">Gardener in a war</text>
+          <text x="208" y="148" text-anchor="middle" font-size="15" class="t-soft">Harmless, and unprepared</text>
+          <g transform="translate(474 30)">
+            <path d="M20 2 L38 9 V28 C 38 42, 30 52, 20 58 C 10 52, 2 42, 2 28 V9 Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M20 14.6 L29.9 18.45 V28.9 C 29.9 36.6, 25.5 42.1, 20 45.4 C 14.5 42.1, 10.1 36.6, 10.1 28.9 V18.45 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+          <text x="494" y="122" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Warrior in the garden</text>
+          <text x="494" y="148" text-anchor="middle" font-size="15" fill="#ffffff">Capable of danger,</text>
+          <text x="494" y="168" text-anchor="middle" font-size="15" fill="#ffffff">disciplined not to harm</text>
+          <text x="208" y="272" text-anchor="middle" font-size="19" font-weight="700" class="t-ink">Weak and careless</text>
+          <text x="208" y="298" text-anchor="middle" font-size="15" class="t-soft">Neither useful nor safe</text>
+          <text x="494" y="272" text-anchor="middle" font-size="19" font-weight="700" class="t-ink">Powerful, unanswerable</text>
+          <text x="494" y="298" text-anchor="middle" font-size="15" class="t-soft">Where the surprises</text>
+          <text x="494" y="318" text-anchor="middle" font-size="15" class="t-soft">come from</text>
+          <path d="M70 384 H620" class="s-ink" stroke-width="2"/><path d="M612 378 l10 6 l-10 6" fill="none" class="s-ink" stroke-width="2"/>
+          <text x="351" y="404" text-anchor="middle" font-size="15" font-weight="600" class="t-soft">Capability</text>
+          <path d="M50 364 V22" class="s-ink" stroke-width="2"/><path d="M44 30 l6 -10 l6 10" fill="none" class="s-ink" stroke-width="2"/>
+          <text x="34" y="190" text-anchor="middle" font-size="15" font-weight="600" class="t-soft" transform="rotate(-90 34 190)">Restraint</text>
+        </svg>
+        <figcaption>"Harmless" lives on the left side of this grid. The goal is the top right.</figcaption>
+      </figure>
+      <p>The warrior in the garden isn't harmless. They're something more honest than that: capable of danger, and disciplined enough not to be harmful. Capability in one hand, restraint in the other.</p>
+      <p>And the restraint isn't an accident. It's trained. It's maintained. It costs something every day.</p>
+      <div class="lesson"><p><strong>Lesson:</strong> The answer to powerful tools isn't weaker tools. It's restraint you can point to.</p></div>
+
+      <h2>What Intention Looks Like</h2>
+      <p>What separates the warrior from the threat is intention. In practice, intention comes down to three habits:</p>
+      <ul>
+        <li><strong>Name the dangers out loud.</strong> Before it ships, not after the incident review.</li>
+        <li><strong>Write down how it fails.</strong> The ways it can break and the ways it can be misused, including the ones that are uncomfortable to say in a meeting.</li>
+        <li><strong>Build guardrails that hold.</strong> When the system, or the person using it, pushes against the line, the line stays put.</li>
+      </ul>
+      <p>The best practice is to build eval gates so nothing ships on an agent's word. Every claim it makes gets checked, cheap checks first and expensive ones when the risk earns it. Every verdict gets written down, so the next failure has something to teach.</p>
+      <figure>
+        <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2t">
+          <title id="fig2t">Flow: an agent's claim goes to cheap checks, then to deeper checks only when the risk earns it, then ships. If evidence is missing at either check, the answer is no. Every verdict, ship or no, is written to a log.</title>
+          <rect x="6" y="40" width="138" height="56" rx="10" class="f-chip s-acc" stroke-width="2"/>
+          <text x="75" y="74" text-anchor="middle" font-size="15" font-weight="600" class="t-ink">Agent's claim</text>
+          <path d="M146 68 h22" class="s-acc" stroke-width="2.5"/><path d="M164 62 l8 6 l-8 6" fill="none" class="s-acc" stroke-width="2.5"/>
+          <rect x="174" y="40" width="138" height="56" rx="10" class="f-chip s-acc" stroke-width="2"/>
+          <text x="243" y="74" text-anchor="middle" font-size="15" font-weight="600" class="t-ink">Cheap checks</text>
+          <path d="M314 68 h22" class="s-acc" stroke-width="2.5"/><path d="M332 62 l8 6 l-8 6" fill="none" class="s-acc" stroke-width="2.5"/>
+          <rect x="342" y="40" width="138" height="56" rx="10" class="f-surface s-acc" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="411" y="74" text-anchor="middle" font-size="15" font-weight="600" class="t-ink">Deeper checks</text>
+          <text x="411" y="24" text-anchor="middle" font-size="13" class="t-soft">when the risk earns it</text>
+          <path d="M482 68 h22" class="s-acc" stroke-width="2.5"/><path d="M500 62 l8 6 l-8 6" fill="none" class="s-acc" stroke-width="2.5"/>
+          <rect x="510" y="40" width="124" height="56" rx="10" class="f-acc"/>
+          <text x="572" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Ship</text>
+          <path d="M243 98 V188 H260" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 5"/>
+          <path d="M411 98 V188 H394" fill="none" class="s-ink" stroke-width="2" stroke-dasharray="4 5"/>
+          <text x="327" y="134" text-anchor="middle" font-size="13" class="t-soft">evidence missing</text>
+          <rect x="262" y="160" width="130" height="56" rx="10" class="f-surface s-ink" stroke-width="2.5"/>
+          <text x="327" y="194" text-anchor="middle" font-size="18" font-weight="700" class="t-ink">No.</text>
+          <path d="M327 218 V262" class="s-line" stroke-width="2"/>
+          <path d="M572 98 V262" class="s-line" stroke-width="2"/>
+          <rect x="6" y="262" width="628" height="54" rx="10" class="f-chip"/>
+          <g class="s-line" stroke-width="2"><path d="M24 280 h40 M24 290 h56 M24 300 h32"/></g>
+          <text x="96" y="294" font-size="15" font-weight="600" class="t-ink">Every verdict gets written down, pass or no.</text>
+        </svg>
+        <figcaption>Fail closed: the default answer is no until the evidence says otherwise, and both answers leave a record.</figcaption>
+      </figure>
+      <p>Verification fails closed. When the evidence isn't there, the answer is no. I saw this in <a href="when-ai-agents-cost-more.html">an earlier experiment</a>, where the best result came from an agent that gave a qualified finding and stopped when the evidence ran out.</p>
+      <div class="lesson"><p><strong>Lesson:</strong> Fail closed. When the evidence isn't there, "no" is a finished answer.</p></div>
+
+      <h2>Answerable, Not Harmless</h2>
+      <p>None of that makes a system harmless. It makes it answerable. That's the word I keep landing on.</p>
+      <p>To me, responsible AI means legible. Completely. A system nobody can read is a system nobody can answer for.</p>
+      <p class="pull">If you can't see why it did what it did, you don't have a safety story. You have a hope.</p>
+      <p>Legibility is what turns power into something a person can stand behind, correct or shut down. It's the difference between trusting a system because it earned it and trusting it because stopping it would be inconvenient.</p>
+
+      <h2>Discipline Has to Live in the System</h2>
+      <p>Shipping too fast is one of the most common ways this goes wrong. The demo looks good, the deadline is real, and output that should have been checked goes out unchecked. Most people building in this field have seen it happen.</p>
+      <p>That's exactly why I don't trust discipline that only lives in people's heads. It has to live in the system: in the gates, the logs and the defaults. In the places where the easy path and the safe path are the same path.</p>
+      <figure>
+        <div class="pair">
+          <div><h4>Discipline in people's heads</h4><svg viewBox="0 0 300 230" role="img" aria-label="At 2 AM, a short easy path goes straight to the finish while a long safe path loops the long way around. Someone has to choose the long way every time.">
+            <circle cx="262" cy="34" r="16" class="f-coin"/><circle cx="270" cy="28" r="14" class="f-surface"/>
+            <text x="20" y="30" font-size="14" font-weight="700" class="t-soft">2:00 AM</text>
+            <path d="M40 196 L250 92" class="s-ink" stroke-width="6" stroke-linecap="round"/>
+            <path d="M40 196 C 10 120, 90 60, 150 150 S 250 160, 250 92" fill="none" class="s-acc" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <circle cx="40" cy="196" r="9" class="f-acc"/><circle cx="250" cy="92" r="9" class="f-acc"/>
+            <text x="160" y="126" text-anchor="middle" font-size="14" font-weight="700" class="t-ink" transform="rotate(-26.6 160 126)">easy</text>
+            <text x="96" y="78" font-size="14" font-weight="700" class="f-acc">safe, the long way</text>
+          </svg></div>
+          <div><h4>Discipline in the system</h4><svg viewBox="0 0 300 230" role="img" aria-label="One path from start to finish with a gate, a log and a safe default built into it. The easy path and the safe path are the same path.">
+            <circle cx="262" cy="34" r="16" class="f-coin"/><circle cx="270" cy="28" r="14" class="f-surface"/>
+            <text x="20" y="30" font-size="14" font-weight="700" class="t-soft">2:00 AM</text>
+            <path d="M40 196 L250 92" class="s-acc" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="40" cy="196" r="9" class="f-acc"/><circle cx="250" cy="92" r="9" class="f-acc"/>
+            <g class="f-surface s-ink" stroke-width="2.5"><rect x="88" y="158" width="16" height="30" rx="3"/><rect x="138" y="133" width="16" height="30" rx="3"/><rect x="188" y="108" width="16" height="30" rx="3"/></g>
+            <text x="96" y="210" text-anchor="middle" font-size="13" class="t-soft">gate</text>
+            <text x="146" y="186" text-anchor="middle" font-size="13" class="t-soft">log</text>
+            <text x="196" y="161" text-anchor="middle" font-size="13" class="t-soft">default</text>
+            <text x="150" y="70" text-anchor="middle" font-size="14" font-weight="700" class="t-ink">easy = safe</text>
+          </svg></div>
+        </div>
+        <figcaption>On the left, someone has to choose the long way every night. On the right, there's only one way.</figcaption>
+      </figure>
+      <p>A person's character is what they do under pressure. A system's character is what its guardrails do at 2 AM when nobody's watching.</p>
+      <div class="lesson"><p><strong>Lesson:</strong> If the safe path takes extra effort, it gets skipped on deadline. Make it the default.</p></div>
+
+      <h2>Build the Strong Thing</h2>
+      <p>That's also how I judge the teams building this stuff, my own included. Not the ones who say harmless the loudest. The ones who can show you their guardrails, name their dangers without flinching and keep the standard when scale makes it expensive.</p>
+      <p>Caring about people doesn't mean building weak things and calling it care. It means building strong things and owning what they do.</p>
+      <p>The garden is worth tending. I just want us honest about what it takes to tend it well. Build the strong thing. Then do the unglamorous work of making sure it answers to somebody.</p>
+    </article>
+
+    <footer>
+      <a href="../">&larr; Back to Jeremiah Walters</a> &middot;
+      <a href="https://www.linkedin.com/in/jeremiahwalters" target="_blank" rel="noopener">LinkedIn</a> &middot;
+      <a href="https://github.com/jtwalters25" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </body>
+</html>
